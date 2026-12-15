@@ -2,5 +2,13 @@
   "NodeJS": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original-wordmark.svg",
     "url": "https://nodejs.org/"
+  },
+  "Flask": {
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg",
+    "url": "https://flask.palletsprojects.com"
+  },
+  "Ruby on Rails": {
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rails/rails-plain.svg",
+    "url": "https://rubyonrails.org/"
   }
 }

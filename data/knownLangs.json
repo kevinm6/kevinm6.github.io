@@ -3,13 +3,13 @@
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
     "url": "http://oracle.com/java/"
   },
-  "Python": {
-    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
-    "url": "https://python.org"
-  },
   "Go": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg",
     "url": "https://golang.org"
+  },
+  "Python": {
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
+    "url": "https://python.org"
   },
   "JavaScript": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
@@ -19,13 +19,25 @@
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/lua/lua-original.svg",
     "url": "https://lua.org"
   },
-  "Erlang": {
-    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/erlang/erlang-original.svg",
-    "url": "https://erlang.org"
+  "Ruby": {
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-original.svg",
+    "url": "https://www.ruby-lang.org"
+  },
+  "Groovy": {
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/groovy/groovy-original.svg",
+    "url": "http://groovy-lang.org"
+  },
+  "C": {
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg",
+    "url": "https://www.c-language.org"
   },
   "OCaML": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ocaml/ocaml-original.svg",
     "url": "https://ocaml.org"
+  },
+  "Erlang": {
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/erlang/erlang-original.svg",
+    "url": "https://erlang.org"
   },
   "Scala": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scala/scala-original.svg",
