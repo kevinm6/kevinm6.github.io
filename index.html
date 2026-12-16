@@ -1,195 +1,209 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
-  <title>Kevin Manca</title>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link href="css/style.css" rel="stylesheet">
-  <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kevin Manca — Software Engineer & Computer Science student.">
+  <title>Kevin Manca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 
 <body>
-  <div id="container">
-    <nav class="navbar bg-dark navbar-expand-md">
-      <div class="container-fluid">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link" href="#">Home</a>
-          </li>
-        </ul>
-        <ul class="dropdown navbar-nav ms-auto">
-          <a id="lang" class="nav-link bg-dark dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-            aria-expanded="false">
-            <img src="https://cdn.pixabay.com/photo/2021/09/20/22/15/translate-6641970_1280.png"
-              style="max-width:20px; border-radius: 4px;">
-          </a>
-          <ul class="dropdown-menu dropdown-menu-end" style="background: #2c2c2c;">
-            <li><a class="link-secondary dropdown-item" onclick="setLocale('it')">Italiano</a></li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
-            <li><a class="link-secondary dropdown-item" onclick="setLocale('en')">English</a></li>
-          </ul>
-        </ul>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Kevin Manca home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>kevinm6</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" localization-key="nav-about">About</a></li>
+        <li><a href="#education" localization-key="nav-edu">Education</a></li>
+        <li><a href="#skills" localization-key="nav-skills">Skills</a></li>
+        <li><a href="#interests" localization-key="nav-interests">Interests</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="it">IT</button>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu"
+          aria-expanded="false" aria-controls="nav-links">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </nav>
-  </div>
+  </header>
 
-  <!-- Top Section with photo, contacts and main info -->
-  <div class='row align-items-center' id='top'>
-    <div class='col' id='photo'>
-      <img src="assets/profile_pic.jpg">
-    </div>
-    <div class='col' id='info'>
-      <h1 id='name'>Kevin Manca</h1>
-      <h2 localization-key='job' style="color: #5c5c5c">Student</h2>
-    </div>
-    <div class="col-sm text-center">
-      <div id='about'>
-        <h3 class='section' localization-key='about-title'>About</h3>
-        <h4 localization-key='about'></h4>
-      </div>
+  <main class="container" id="top">
+    <!-- Hero Bento Row -->
+    <section class="bento-hero reveal" id="about" aria-labelledby="hero-name">
+      <article class="bento-card hero-card">
+        <div class="hero-header">
+          <div class="avatar-ring">
+            <img src="assets/profile_pic.jpg" alt="Kevin Manca" class="avatar">
+          </div>
+          <div class="hero-identity">
+            <h1 id="hero-name">Kevin Manca</h1>
+            <p class="hero-role" localization-key="job">Software Engineer | Student</p>
+          </div>
+        </div>
 
-      <div id="contacts">
-        <h3 class='section' localization-key="contacts">Contacts</h3>
-        <div id="box">
-          <a href="https://linkedin.com/in/kevin-manca" style="margin: 10px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-              <path fill="#0A66C2" d="M0 0h24v24H0z" />
-              <path
-                d="M18.335 18.339H15.67v-4.177c0-.996-.02-2.278-1.39-2.278-1.389 0-1.601 1.084-1.601 2.205v4.25h-2.666V9.75h2.56v1.17h.035c.358-.674 1.228-1.387 2.528-1.387 2.7 0 3.2 1.778 3.2 4.091v4.715zM7.003 8.575a1.546 1.546 0 0 1-1.548-1.549 1.548 1.548 0 1 1 1.547 1.549zm1.336 9.764H5.666V9.75H8.34v8.589zM19.67 3H4.329C3.593 3 3 3.58 3 4.297v15.406C3 20.42 3.594 21 4.328 21h15.338C20.4 21 21 20.42 21 19.703V4.297C21 3.58 20.4 3 19.666 3h.003z" />
-            </svg>
+        <div class="hero-bio">
+          <span class="section-eyebrow" localization-key="about-title">About</span>
+          <p class="about-text" localization-key="about">I'm a Software Engineer and Computer Science student @Unimi</p>
+        </div>
+      </article>
+
+      <aside class="bento-card contacts-card" aria-labelledby="contacts-title">
+        <span class="section-eyebrow" id="contacts-title" localization-key="contacts">Contacts</span>
+        <div class="contact-links">
+          <a class="contact-item" href="https://linkedin.com/in/kevin-manca" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon contact-icon--linkedin" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor"
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <strong>LinkedIn</strong>
+              <small>/in/kevin-manca</small>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
           </a>
-    
-          <a href="https://github.com/kevinm6" style="margin: 10px;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-              <path fill="#1c1c1c" d="M0 0h24v24H0z" />
-              <path fill="#E6EDF3"
-                d="M12 2C6.475 2 2 6.475 2 12a9.994 9.994 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.338 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.28 9.28 0 0 1 2.5-.338c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.024 2.75-1.024.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.574.688.474A10.016 10.016 0 0 0 22 12c0-5.525-4.475-10-10-10z" />
-            </svg></a>
+
+          <a class="contact-item" href="https://github.com/kevinm6" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon contact-icon--github" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor"
+                  d="M12 2C6.475 2 2 6.475 2 12a9.994 9.994 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.338 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.28 9.28 0 0 1 2.5-.338c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.024 2.75-1.024.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.574.688.474A10.016 10.016 0 0 0 22 12c0-5.525-4.475-10-10-10z" />
+              </svg>
+            </span>
+            <span class="contact-meta">
+              <strong>GitHub</strong>
+              <small>@kevinm6</small>
+            </span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section-block reveal" id="education" aria-labelledby="edu-title">
+      <div class="section-heading">
+        <span class="section-eyebrow" id="edu-title" localization-key="edu">Education</span>
+      </div>
+      <div class="bento-grid-2">
+        <article class="bento-card edu-card edu-card--active">
+          <div class="edu-top">
+            <span class="edu-badge edu-badge--active">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span localization-key="edu1_date">2021 - In progress</span>
+            </span>
+          </div>
+          <h3 class="edu-title" localization-key="edu1">Bachelor Degree in Computer Science</h3>
+          <p class="edu-location" localization-key="edu1_loc">Unimi - Milan, Italy</p>
+        </article>
+
+        <article class="bento-card edu-card">
+          <div class="edu-top">
+            <span class="edu-badge" localization-key="edu2_date">2007 - 2012</span>
+          </div>
+          <h3 class="edu-title" localization-key="edu2">High School Diploma</h3>
+          <p class="edu-location" localization-key="edu2_loc">ITIS 'Othoca' Oristano - Sardinia, Italy</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills & Frameworks Section -->
+    <section class="section-block reveal" id="skills" aria-labelledby="skills-title">
+      <div class="bento-card skills-wrapper">
+        <div class="skills-group">
+          <span class="section-eyebrow" id="skills-title" localization-key="skills">Skills &amp; Languages</span>
+          <div class="tech-grid" id="prog-langs"></div>
+        </div>
+
+        <div class="divider" role="separator"></div>
+
+        <div class="skills-group">
+          <span class="section-eyebrow" localization-key="frameworks">Frameworks</span>
+          <div class="tech-grid" id="known-frameworks"></div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- ############################ -->
+    <!-- Interests & Setup Section -->
+    <section class="section-block reveal" id="interests" aria-labelledby="interests-title">
+      <div class="bento-grid-2">
+        <article class="bento-card">
+          <span class="section-eyebrow" id="interests-title" localization-key="interests">Interests</span>
+          <div class="interest-pills">
+            <span class="pill" localization-key="interest1">Computer Science</span>
+            <span class="pill" localization-key="interest2">Technology</span>
+            <span class="pill" localization-key="interest3">Motors</span>
+            <span class="pill" localization-key="interest4">Mechanic</span>
+          </div>
+        </article>
 
-  <div class='row' id='resume'>
-    <div class="row-cols">
+        <article class="bento-card">
+          <span class="section-eyebrow" localization-key="tools-title">Daily Setup</span>
+          <div class="setup-grid">
+            <a class="setup-item" href="https://neovim.io" target="_blank" rel="noopener noreferrer">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/neovim/neovim-original.svg"
+                alt="NeoVim logo" class="setup-icon">
+              <span localization-key="interest-editor">NeoVim</span>
+            </a>
 
-      <!-- Education section -->
-      <div class="row" id="edu">
-        <h3 class='section' localization-key="edu">Education</h3>
-        <div class="col">
-          <b localization-key="edu1"></b><br>
-          <small localization-key="edu1_loc"></small><br>
-          <i localization-key="edu1_date" style="font-size: 14px; color: #cf3011;"></i>
-        </div>
-
-        <div class="col" style="font-size: 20px; border: dashed 1px #2c2c2c; border-radius: 6px;">
-          <b localization-key="edu2" style="font-size: 24px;"></b><br>
-          <small localization-key="edu2_loc"></small><br>
-          <small localization-key="edu2_date" style="font-size: 14px;"></small>
-        </div>
+            <div class="setup-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apple/apple-original.svg"
+                alt="Apple logo" class="setup-icon icon-adaptive">
+              <span localization-key="interest-devices">Apple</span>
+            </div>
+          </div>
+        </article>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <!-- Skills section -->
-    <div class="container text-center" id="skills">
-      <h3 class='section' localization-key="skills"></h3>
-      <div class="row" id='prog-langs'></div>
-
-      <hr style="color: #4c4c4c; border-style: dashed; margin: 5px;">
-
-      <h3 class='section'>Frameworks</h3>
-      <div class="row" id="known-frameworks"></div>
-    </div>
-
-    <!-- Interests section -->
-    <div class="container text-center" id="interests">
-      <h3 class='section' localization-key="interests">Interests</h3>
-      <div class="row align-items-center">
-        <div class="col-flex" style="font-size: 24px;">
-          <span localization-key="interest1"></span>
-        </div>
-        <div class="col">
-          <span localization-key="interest2"></span>
-        </div>
-        <div class="col">
-          <span localization-key="interest3"></span>
-        </div>
-        <div class="col">
-          <span localization-key="interest4"></span>
-        </div>
-        <br><br>
-        <br><br>
-      </div>
-      <hr style="color: #4c4c4c; border-style: dashed; margin: 5px;">
-      <div class="row align-items-center" style="font-size: 18px;">
-        <div class="col">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/neovim/neovim-original.svg"
-            style="max-width: 20px;" />
-          <br>
-          <a localization-key="interest-editor" href="https://neovim.io"></a>
-        </div>
-        <div class="col">
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apple/apple-original.svg"
-            style="max-width: 20px; fill-color: white;" />
-          <br>
-          <a localization-key="interest-devices"></a>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <footer class="site-footer">
+    <p>&copy; Kevin Manca &middot; <span localization-key="footer-note">Static personal site · Hosted on GitHub Pages</span></p>
+  </footer>
 </body>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-  integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-<script src='js/script.js'></script>
-
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    let storedLang = localStorage.getItem('lang');
-    if (storedLang == null) {
-      setLocale('en');
-    } else {
-      setLocale(storedLang);
-    }
-  });
-
-  const progLangs = document.getElementById('prog-langs');
-
-  fetch('data/knownLangs.json')
-    .then(res => res.json())
-    .then(languages => {
-      for (let l in languages) {
-        progLangs.innerHTML += `
-        <div class="col">
-        <img style="max-width: 30px;" src=${languages[l].icon}>
-        <br>
-        <a href=${languages[l].url}><i>${l}</i></a>
-        </div>
-        `;
-      }
-    });
-
-  const frameworks = document.getElementById('known-frameworks');
-  fetch('data/knownFrameworks.json')
-    .then(res => res.json())
-    .then(languages => {
-      for (let l in languages) {
-        frameworks.innerHTML += `
-        <div class="col">
-        <img style="max-width: 30px;" src=${languages[l].icon}>
-        <br>
-        <a href=${languages[l].url}><i>${l}</i></a>
-        </div>
-        `;
-      }
-    });
-</script>
 
 </html>

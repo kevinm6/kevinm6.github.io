@@ -22,6 +22,13 @@
   "interest3": "Motori",
   "interest4": "Meccanica",
   "skills": "Abilità & Linguaggi",
+  "frameworks": "Framework",
+  "tools-title": "Setup Quotidiano",
   "interest-editor": "NeoVim",
-  "interest-devices": "Apple"
+  "interest-devices": "Apple",
+  "nav-about": "Su di me",
+  "nav-edu": "Educazione",
+  "nav-skills": "Competenze",
+  "nav-interests": "Interessi",
+  "footer-note": "Sito personale statico · Ospitato su GitHub Pages"
 }
