@@ -193,6 +193,8 @@ a {
 .lang-switch {
   display: inline-flex;
   align-items: center;
+  margin: 0;
+  min-inline-size: 0;
   padding: 3px;
   border-radius: var(--radius-full);
   background: var(--bg-pill);
@@ -533,7 +535,10 @@ a {
 }
 
 .divider {
+  width: 100%;
   height: 1px;
+  margin: 0;
+  border: 0;
   background: var(--border-subtle);
 }
 
@@ -680,7 +685,7 @@ a.setup-item:hover {
   }
 
   * {
-    transition-duration: 0.01ms !important;
+    transition-duration: 0.01ms;
   }
 }
 
