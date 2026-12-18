@@ -1,50 +1,67 @@
 {
   "Java": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
-    "url": "http://oracle.com/java/"
+    "url": "http://oracle.com/java/",
+    "level": "proficient"
   },
   "Go": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg",
-    "url": "https://golang.org"
+    "url": "https://golang.org",
+    "level": "proficient"
   },
   "Python": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
-    "url": "https://python.org"
+    "url": "https://python.org",
+    "level": "proficient"
   },
   "JavaScript": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
-    "url": "https://ecma-international.org/publications-and-standards/standards/ecma-262/"
+    "url": "https://ecma-international.org/publications-and-standards/standards/ecma-262/",
+    "level": "proficient"
   },
   "Lua": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/lua/lua-original.svg",
-    "url": "https://lua.org"
+    "url": "https://lua.org",
+    "level": "proficient"
   },
   "Ruby": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ruby/ruby-original.svg",
-    "url": "https://www.ruby-lang.org"
+    "url": "https://www.ruby-lang.org",
+    "level": "proficient"
   },
   "Groovy": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/groovy/groovy-original.svg",
-    "url": "http://groovy-lang.org"
+    "url": "http://groovy-lang.org",
+    "level": "proficient"
+  },
+  "PHP": {
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg",
+    "url": "https://www.php.net",
+    "level": "proficient"
   },
   "C": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg",
-    "url": "https://www.c-language.org"
+    "url": "https://www.c-language.org",
+    "level": "base"
   },
   "OCaML": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ocaml/ocaml-original.svg",
-    "url": "https://ocaml.org"
+    "url": "https://ocaml.org",
+    "level": "base"
   },
   "Erlang": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/erlang/erlang-original.svg",
-    "url": "https://erlang.org"
+    "url": "https://erlang.org",
+    "level": "base"
   },
   "Scala": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scala/scala-original.svg",
-    "url": "https://www.scala-lang.org/"
+    "url": "https://www.scala-lang.org/",
+    "level": "base"
   },
   "Swift v4.x": {
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/swift/swift-original.svg",
-    "url": "https://www.swift.org/"
+    "url": "https://www.swift.org/",
+    "level": "base"
   }
 }

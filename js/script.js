@@ -1,6 +1,6 @@
 let translations = {}
 
-const MONOCHROME_ICONS = new Set(['Flask'])
+const MONOCHROME_ICONS = new Set(['Flask', 'Rust'])
 const WORDMARK_ICONS = new Set(['NodeJS'])
 
 // setLocale fetches the translation file for langSymbol, persists the choice, and localizes the page.
@@ -96,9 +96,10 @@ const createTechItem = (name, entry) => {
   return link
 }
 
-// loadTechGrid fetches a JSON tech manifest and renders its items into containerId.
-const loadTechGrid = async (dataPath, containerId) => {
+// loadTechGrid fetches a JSON tech manifest, renders its items into containerId, and toggles sectionId visibility when empty.
+const loadTechGrid = async (dataPath, containerId, sectionId) => {
   const container = document.getElementById(containerId)
+  const section = sectionId ? document.getElementById(sectionId) : null
   if (!container) {
     return
   }
@@ -109,13 +110,67 @@ const loadTechGrid = async (dataPath, containerId) => {
       throw new Error(`HTTP ${res.status} loading ${dataPath}`)
     }
     const items = await res.json()
+    const entries = Object.entries(items)
     const fragment = document.createDocumentFragment()
 
-    for (const name of Object.keys(items)) {
-      fragment.appendChild(createTechItem(name, items[name]))
+    for (const [name, entry] of entries) {
+      fragment.appendChild(createTechItem(name, entry))
     }
 
     container.replaceChildren(fragment)
+    if (section) {
+      section.hidden = entries.length === 0
+    }
+  } catch (err) {
+    console.error(`Failed to load ${dataPath}:`, err)
+  }
+}
+
+// loadPartitionedTechGrids fetches a JSON manifest once and splits entries into primary and secondary grids by level.
+const loadPartitionedTechGrids = async ({
+  dataPath,
+  primaryContainerId,
+  secondaryContainerId,
+  secondaryLevel,
+  secondaryGroupId,
+  secondaryDividerId
+}) => {
+  const primaryContainer = document.getElementById(primaryContainerId)
+  const secondaryContainer = document.getElementById(secondaryContainerId)
+  const secondaryGroup = document.getElementById(secondaryGroupId)
+  const secondaryDivider = document.getElementById(secondaryDividerId)
+  if (!primaryContainer || !secondaryContainer) {
+    return
+  }
+
+  try {
+    const res = await fetch(dataPath)
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} loading ${dataPath}`)
+    }
+    const items = await res.json()
+    const primaryFragment = document.createDocumentFragment()
+    const secondaryFragment = document.createDocumentFragment()
+    let hasSecondary = false
+
+    for (const [name, entry] of Object.entries(items)) {
+      if (entry.level === secondaryLevel) {
+        secondaryFragment.appendChild(createTechItem(name, entry))
+        hasSecondary = true
+      } else {
+        primaryFragment.appendChild(createTechItem(name, entry))
+      }
+    }
+
+    primaryContainer.replaceChildren(primaryFragment)
+    secondaryContainer.replaceChildren(secondaryFragment)
+
+    if (secondaryGroup) {
+      secondaryGroup.hidden = !hasSecondary
+    }
+    if (secondaryDivider) {
+      secondaryDivider.hidden = !hasSecondary
+    }
   } catch (err) {
     console.error(`Failed to load ${dataPath}:`, err)
   }
@@ -193,8 +248,23 @@ const initApp = () => {
   initMobileNav()
   initScrollReveal()
 
-  loadTechGrid('data/knownLangs.json', 'prog-langs')
-  loadTechGrid('data/knownFrameworks.json', 'known-frameworks')
+  loadPartitionedTechGrids({
+    dataPath: 'data/knownLangs.json',
+    primaryContainerId: 'prog-langs',
+    secondaryContainerId: 'base-langs',
+    secondaryLevel: 'base',
+    secondaryGroupId: 'base-langs-group',
+    secondaryDividerId: 'base-langs-divider'
+  })
+  loadPartitionedTechGrids({
+    dataPath: 'data/knownFrameworks.json',
+    primaryContainerId: 'known-frameworks',
+    secondaryContainerId: 'learning-frameworks',
+    secondaryLevel: 'learning',
+    secondaryGroupId: 'learning-frameworks-group',
+    secondaryDividerId: 'learning-frameworks-divider'
+  })
+  loadTechGrid('data/wantToLearn.json', 'want-to-learn-grid', 'want-to-learn')
 }
 
 document.addEventListener('DOMContentLoaded', initApp)

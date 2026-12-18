@@ -1,0 +1,10 @@
+{
+  "Rust": {
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg",
+    "url": "https://www.rust-lang.org/"
+  },
+  "FastAPI": {
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
+    "url": "https://fastapi.tiangolo.com/"
+  }
+}
