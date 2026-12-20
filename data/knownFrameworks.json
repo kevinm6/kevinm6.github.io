@@ -13,10 +13,5 @@
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rails/rails-plain.svg",
     "url": "https://rubyonrails.org/",
     "level": "learning"
-  },
-  "FastAPI": {
-    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
-    "url": "https://fastapi.tiangolo.com/",
-    "level": "learning"
   }
 }
